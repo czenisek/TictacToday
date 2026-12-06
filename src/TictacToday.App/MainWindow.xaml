@@ -1,0 +1,154 @@
+<Window
+    x:Class="TictacToday.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Tic Tac Today">
+    <Grid
+        Padding="32"
+        Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.Resources>
+            <Style x:Key="BoardCellButtonStyle" TargetType="Button">
+                <Setter Property="MinWidth" Value="100" />
+                <Setter Property="MinHeight" Value="100" />
+                <Setter Property="FontSize" Value="52" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+            </Style>
+        </Grid.Resources>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Spacing="6">
+            <TextBlock
+                FontSize="32"
+                FontWeight="SemiBold"
+                Text="Tic Tac Today" />
+            <TextBlock
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="A little strategy. A little mischief." />
+        </StackPanel>
+
+        <Grid
+            Grid.Row="1"
+            Margin="0,24,0,0"
+            ColumnSpacing="28">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.15*" />
+                <ColumnDefinition Width="0.85*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel
+                Grid.Column="0"
+                VerticalAlignment="Center"
+                Spacing="16">
+                <Grid
+                    x:Name="BoardGrid"
+                    MaxWidth="520"
+                    MaxHeight="520"
+                    HorizontalAlignment="Stretch"
+                    RowSpacing="10"
+                    ColumnSpacing="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Row="0" Grid.Column="0" Click="CellButton_Click" Style="{StaticResource BoardCellButtonStyle}" />
+                    <Button Grid.Row="0" Grid.Column="1" Click="CellButton_Click" Style="{StaticResource BoardCellButtonStyle}" />
+                    <Button Grid.Row="0" Grid.Column="2" Click="CellButton_Click" Style="{StaticResource BoardCellButtonStyle}" />
+                    <Button Grid.Row="1" Grid.Column="0" Click="CellButton_Click" Style="{StaticResource BoardCellButtonStyle}" />
+                    <Button Grid.Row="1" Grid.Column="1" Click="CellButton_Click" Style="{StaticResource BoardCellButtonStyle}" />
+                    <Button Grid.Row="1" Grid.Column="2" Click="CellButton_Click" Style="{StaticResource BoardCellButtonStyle}" />
+                    <Button Grid.Row="2" Grid.Column="0" Click="CellButton_Click" Style="{StaticResource BoardCellButtonStyle}" />
+                    <Button Grid.Row="2" Grid.Column="1" Click="CellButton_Click" Style="{StaticResource BoardCellButtonStyle}" />
+                    <Button Grid.Row="2" Grid.Column="2" Click="CellButton_Click" Style="{StaticResource BoardCellButtonStyle}" />
+                </Grid>
+                <TextBlock
+                    x:Name="TurnStatusText"
+                    HorizontalAlignment="Center"
+                    FontSize="18"
+                    FontWeight="SemiBold"
+                    Text="Your turn - you're X." />
+                <Button
+                    MinHeight="48"
+                    MinWidth="160"
+                    HorizontalAlignment="Center"
+                    Click="NewGameButton_Click"
+                    Content="New game" />
+            </StackPanel>
+
+            <Border
+                Grid.Column="1"
+                MaxWidth="420"
+                Padding="24"
+                VerticalAlignment="Center"
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="16">
+                <StackPanel Spacing="18">
+                    <StackPanel Spacing="4">
+                        <TextBlock
+                            FontSize="22"
+                            FontWeight="SemiBold"
+                            Text="On my mind" />
+                        <TextBlock
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Text="I'll react to your moves as we play." />
+                    </StackPanel>
+
+                    <Border
+                        MinHeight="142"
+                        Padding="16"
+                        Background="{ThemeResource LayerFillColorDefaultBrush}"
+                        CornerRadius="10">
+                        <TextBlock
+                            x:Name="CommentaryText"
+                            FontSize="18"
+                            Text="Ready when you are. Pick any square to start."
+                            TextWrapping="Wrap" />
+                    </Border>
+
+                    <CheckBox
+                        x:Name="SpeechToggle"
+                        MinHeight="48"
+                        Content="Speak commentary with Windows voice"
+                        IsEnabled="False" />
+                    <TextBlock
+                        x:Name="SpeechStatusText"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="Checking Windows speech..."
+                        TextWrapping="Wrap" />
+
+                    <Border
+                        Padding="14"
+                        Background="{ThemeResource LayerFillColorDefaultBrush}"
+                        CornerRadius="10">
+                        <StackPanel Spacing="5">
+                            <TextBlock
+                                FontWeight="SemiBold"
+                                Text="A friendly rival" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="The computer usually chooses its strongest move. About 1 in 5 turns, it deliberately tries a weaker move to give you an opening."
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+
+</Window>
